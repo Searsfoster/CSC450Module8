@@ -1,0 +1,20 @@
+START
+
+  FUNCTION main
+    CREATE thread1
+      thread1 counts from 0 to 20
+      print each count
+    END thread1
+
+    WAIT for thread1 to finish
+
+    CREATE thread2
+      thread2 counts from 20 down to 0
+      print each count
+    END thread2
+
+    WAIT for thread2 to finish
+
+  END FUNCTION main
+
+END
